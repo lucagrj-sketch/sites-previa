@@ -127,7 +127,7 @@ elif demo:
 onde = ", ".join(x for x in (end, bairro, cidade) if x)
 rota = (f'<a class="btn preto" href="https://www.google.com/maps/search/?api=1&amp;query={quote_plus(onde)}" target="_blank" rel="noopener">Como chegar</a>' if end else "")
 
-aviso = ("Modelo de demonstração feito por Lucas. Nome e dados fictícios." if demo
+aviso = ("Modelo de demonstração feito por Lucas. Nome e dados fictícios, fotos ilustrativas." if demo
          else f"Prévia feita por Lucas para {e(completo)}. Não é o site oficial.")
 rodape = "Modelo de demonstração com dados fictícios." if demo else f"Prévia não oficial, criada para avaliação de {e(completo)}."
 recado = ("<b>Como fica o seu:</b> entram o nome, a logo, as cores, as fotos, os serviços e os horários do seu negócio." if demo else
