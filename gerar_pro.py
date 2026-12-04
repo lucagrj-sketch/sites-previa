@@ -58,7 +58,19 @@ servicos = d.get("servicos") or [
     {"nome": "Lavagem detalhada", "descricao": "Sugestão de serviço. Vocês confirmam."},
     {"nome": "Polimento", "descricao": "Sugestão de serviço. Vocês confirmam."},
     {"nome": "Higienização interna", "descricao": "Sugestão de serviço. Vocês confirmam."}]
-marca = recorte(d["logo"], "Logo " + completo) if d.get("logo") else f'<span class="marca">{e(nome)} <b>{e(dest)}</b><small>{e(sub)}</small></span>'
+# Logo fictícia, só do modelo de demonstração.
+LOGO_DEMO = ('<svg viewBox="0 0 250 62" role="img" aria-label="Logo Lava Jato Modelo" style="display:block;width:100%;height:auto">'
+    '<g fill="none" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M4 38C12 37 16 24 29 19C40 15 53 17 64 27" stroke="#fff" stroke-width="3.6"/>'
+    '<path d="M2 47C22 41 46 41 68 36" style="stroke:var(--amarelo)" stroke-width="4.5"/>'
+    '<path d="M12 55C28 51 44 51 58 48" style="stroke:var(--amarelo)" stroke-width="2.4"/></g>'
+    '<circle cx="21" cy="39" r="4.5" fill="#fff"/><circle cx="52" cy="35" r="4.5" fill="#fff"/>'
+    '<path d="M55 2C55 2 63 11 63 15.500000A8 8 0 0 1 47 15.500000C47 11 55 2 55 2Z" style="fill:var(--amarelo)"/>'
+    '<g transform="skewX(-9)" style="font-family:var(--titulo)">'
+    '<text x="82" y="26" fill="#fff" font-size="21" textLength="150" lengthAdjust="spacingAndGlyphs">LAVA JATO</text>'
+    '<text x="83" y="49" style="fill:var(--amarelo)" font-size="25" textLength="167" lengthAdjust="spacingAndGlyphs">MODELO</text></g>'
+    '<text x="74" y="60" fill="#c9c9c2" font-size="8.4" textLength="164" lengthAdjust="spacing" style="font-family:var(--texto)">ESTÉTICA AUTOMOTIVA</text></svg>')
+marca = recorte(d["logo"], "Logo " + completo) if d.get("logo") else LOGO_DEMO if demo else f'<span class="marca">{e(nome)} <b>{e(dest)}</b><small>{e(sub)}</small></span>'
 
 if d.get("capa"):
     capa = f'<img src="{url(d["capa"])}" alt="Espaço de {e(completo)}" style="object-position:{pos(d.get("capa_posicao",""))}">'
