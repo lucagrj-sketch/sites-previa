@@ -2,14 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0909">
 <title>Jangotia — Identidade visual</title>
 <meta name="description" content="A identidade visual da Jangotia.">
 <link rel="icon" href="assets/jangotia-simbolo-laranja.svg">
 <style>
 :root{--noite:#0B0909;--laranja:#FF5A1F;--laranja-texto:#B93A0B;--creme:#F4EEE6;--cinza:#8f8a82}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip}
 body{background:var(--noite);color:var(--creme);font-family:Archivo,Helvetica,Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 .progress{position:fixed;inset:0 auto auto 0;height:4px;width:100%;z-index:50;background:transparent}
@@ -130,16 +132,52 @@ img[data-b64$='lambe.jpg.b64']{aspect-ratio:1760/1200}
 .closing p{margin-top:44px;font-size:clamp(19px,2.6vw,26px);font-weight:700}
 .closing footer{margin-top:12svh;font-size:15px;line-height:1.7;font-weight:600}
 .closing footer small{display:block;margin-top:10px;font-size:13px;font-weight:600}
+/* lightbox de toque */
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(11,9,9,.96);display:none;place-items:center;padding:20px}
+.lightbox.open{display:grid}
+.lightbox img{max-width:100%;max-height:88svh;border-radius:14px}
+.lightbox button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,238,230,.4);background:rgba(11,9,9,.6);color:var(--creme);font-size:20px;cursor:pointer}
+.stack figure img{cursor:zoom-in}
 @media(max-width:720px){
- .scene{padding:13svh 6vw}
- .versions{grid-template-columns:1fr}
- .colors{flex-direction:column;align-items:stretch}
- .color{min-height:190px!important}
- .sizes{flex-wrap:wrap}
- .sizes p{margin-left:0}
- .duo{grid-template-columns:1fr}
- .scroll-hint{display:none}
- .hero-copy{bottom:9svh}
+ .scene{padding:76px 20px}
+ .label{font-size:12px;margin-bottom:22px}
+ h2{font-size:clamp(36px,10.8vw,52px)}
+ .lead{margin-top:24px;font-size:17.5px;line-height:1.55}
+ .reveal{transform:translateY(26px);transition-duration:.7s}
+ .hero{height:100dvh;min-height:520px}
+ .hero-copy{left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 34px)}
+ .hero-kicker{font-size:11px;letter-spacing:.3em;margin-bottom:14px}
+ .hero-logo{width:100%}
+ .scroll-hint{right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);font-size:18px}
+ .symbol-stage{width:min(84vw,420px);margin:42px auto 28px}
+ .symbol-cap{font-size:17px}
+ .versions{grid-template-columns:1fr;gap:12px;margin-top:42px}
+ .v{padding:30px 24px 20px;border-radius:14px}
+ .v figcaption{margin-top:16px;font-size:12px}
+ .note{margin-top:22px;font-size:15.5px}
+ .sizes{flex-wrap:wrap;gap:20px;margin-top:26px;padding:22px}
+ .sizes p{margin-left:0;max-width:none;font-size:15.5px}
+ .colors{flex-direction:column;align-items:stretch;gap:12px;margin-top:42px}
+ .color{min-height:148px!important;padding:20px;border-radius:14px}
+ .color b{font-size:27px}
+ .type-name{font-size:11.4vw}
+ .type-meta{font-size:16px;margin-top:16px}
+ .type-alpha{margin-top:48px;font-size:7.4vw;line-height:1.28}
+ .type-words{margin-top:40px;gap:10px 24px;font-size:19px}
+ .orbit-wrap{width:min(92vw,520px);margin-top:48px}
+ .orbit-cap{margin-top:30px;font-size:16.5px}
+ .stack{gap:12px;margin-top:42px}
+ .stack figure{border-radius:14px}
+ .stack figcaption{padding:14px 16px;font-size:15.5px}
+ .duo{gap:12px}
+ .street{padding:76px 20px 68px}
+ .pole-photo{width:100%;margin-top:42px;border-radius:14px}
+ .pole-cap{margin-top:30px;font-size:17px}
+ .closing{padding:88px 20px calc(env(safe-area-inset-bottom,0px) + 54px)}
+ .closing-symbol{width:84px;margin-bottom:32px}
+ .closing-logo{width:100%}
+ .closing p{margin-top:28px;font-size:19px}
+ .closing footer{margin-top:64px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}
@@ -303,23 +341,36 @@ function onScroll(){
   pole.style.transform='translateY('+(-p*13)+'%) scale(1.02)'}
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.06,rootMargin:'0px 0px -10% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 async function loadFont(file,style){try{const t=await(await fetch(file)).text();
- const url=URL.createObjectURL(b64ToBlob(t.trim(),'font/ttf'));
+ const url=URL.createObjectURL(b64ToBlob(t.trim(),'font/woff2'));
  const f=new FontFace('Archivo','url('+url+')',{style,weight:'100 900',stretch:'62% 125%'});
  await f.load();document.fonts.add(f)}catch(e){}}
 function b64ToBlob(b64,type){const bin=atob(b64),bytes=new Uint8Array(bin.length);
  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new Blob([bytes],{type})}
-async function loadImg(img){try{const t=await(await fetch(img.dataset.b64)).text();
+const MOBILE=matchMedia('(max-width:720px)').matches;
+async function loadImg(img){try{const file=MOBILE?img.dataset.b64.replace('.jpg.b64','-m.jpg.b64'):img.dataset.b64;
+ const t=await(await fetch(file)).text();
  img.src=URL.createObjectURL(b64ToBlob(t.trim(),'image/jpeg'))}catch(e){}}
 const ioImg=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){loadImg(e.target);ioImg.unobserve(e.target)}}),{rootMargin:'600px'});
 document.querySelectorAll('img[data-b64]').forEach(el=>ioImg.observe(el));
-(async()=>{loadFont('assets/Archivo-var.ttf.b64','normal');loadFont('assets/Archivo-Italic-var.ttf.b64','italic');const v=document.getElementById('heroVideo');
- try{const poster=await(await fetch('assets/poster.jpg.b64')).text();
+/* lightbox: toque na foto amplia, toque fora ou no × fecha */
+const lb=document.createElement('div');lb.className='lightbox';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Foto ampliada');
+lb.innerHTML='<button aria-label="Fechar">×</button><img alt="">';document.body.appendChild(lb);
+const lbImg=lb.querySelector('img');
+document.querySelectorAll('.stack figure img').forEach(img=>img.addEventListener('click',()=>{
+ if(!img.src)return;lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.add('open');document.body.style.overflow='hidden'}));
+lb.addEventListener('click',()=>{lb.classList.remove('open');document.body.style.overflow=''});
+addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('open');document.body.style.overflow=''}});
+(async()=>{loadFont('assets/Archivo-sub.woff2.b64','normal');loadFont('assets/Archivo-Italic-sub.woff2.b64','italic');const v=document.getElementById('heroVideo');
+ try{const poster=await(await fetch(MOBILE?'assets/poster-m.jpg.b64':'assets/poster.jpg.b64')).text();
   v.poster=URL.createObjectURL(b64ToBlob(poster.trim(),'image/jpeg'))}catch(e){}
- try{const parts=await Promise.all([0,1,2,3,4,5].map(async i=>(await(await fetch('assets/video-hd.mp4.b64.'+String(i).padStart(2,'0'))).text()).trim()));
-  v.src=URL.createObjectURL(b64ToBlob(parts.join(''),'video/mp4'));v.play().catch(()=>{})}catch(e){}
+ try{if(MOBILE){const t=await(await fetch('assets/video-m.mp4.b64')).text();
+   v.src=URL.createObjectURL(b64ToBlob(t.trim(),'video/mp4'))}
+  else{const parts=await Promise.all([0,1,2,3,4,5].map(async i=>(await(await fetch('assets/video-hd.mp4.b64.'+String(i).padStart(2,'0'))).text()).trim()));
+   v.src=URL.createObjectURL(b64ToBlob(parts.join(''),'video/mp4'))}
+  v.play().catch(()=>{})}catch(e){}
 })();
 </script>
 </body>
