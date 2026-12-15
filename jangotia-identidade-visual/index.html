@@ -110,36 +110,19 @@ img[data-b64$='case.jpg.b64']{aspect-ratio:1600/2057}
 img[data-b64$='mailer.jpg.b64']{aspect-ratio:1600/2000}
 img[data-b64$='sacola.jpg.b64']{aspect-ratio:1296/1616}
 img[data-b64$='flanela.jpg.b64'],img[data-b64$='etiquetas.jpg.b64'],img[data-b64$='adesivos.jpg.b64']{aspect-ratio:3/2}
+img[data-b64$='lambe.jpg.b64']{aspect-ratio:1760/1200}
 .stack figcaption{padding:20px 24px;font-size:17px;font-weight:700;line-height:1.45}
 .cream .stack figcaption{color:var(--noite)}
 .dark .stack figcaption{color:var(--creme)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 
-/* poste — fechamento 3D */
-.pole-scene{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 46% at 78% 12%,rgba(255,138,60,.34),transparent 62%),linear-gradient(180deg,#14100e 0%,#0B0909 58%,#070605 100%);padding:15svh 6vw 0;text-align:center}
-.pole-scene h2{position:relative;z-index:3}
-.pole-stage{position:relative;height:min(72svh,680px);margin-top:6svh;perspective:1200px}
-.pole-world{position:absolute;inset:0;transform-style:preserve-3d;animation:poleOrbit 14s ease-in-out infinite alternate}
-@keyframes poleOrbit{from{transform:rotateY(-24deg)}to{transform:rotateY(24deg)}}
-.pole{position:absolute;left:50%;top:-6%;width:min(210px,52vw);height:112%;transform:translateX(-50%);
- background:linear-gradient(90deg,#0d0b0a 0%,#241e1a 12%,#574c41 34%,#97836e 48%,#6b5c4d 62%,#2e2721 84%,#0d0b0a 100%);border-radius:46% / 2.2%;
- box-shadow:inset -26px 0 44px rgba(0,0,0,.65),inset 18px 0 34px rgba(255,190,140,.14)}
-.pole::before{content:"";position:absolute;inset:0;background:
- repeating-linear-gradient(90deg,transparent 0 17px,rgba(0,0,0,.10) 17px 18px),
- repeating-linear-gradient(183deg,transparent 0 210px,rgba(0,0,0,.22) 210px 212px);mix-blend-mode:multiply}
-.pole-sticker{position:absolute;left:50%;top:30%;width:78%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%) rotate(-6deg);
- background:radial-gradient(circle at 34% 28%,#ff8a52,var(--laranja) 48%,#cf3d0b 100%);display:grid;place-items:center;
- box-shadow:inset -34px 0 44px rgba(11,9,9,.42),inset 22px 0 34px rgba(255,255,255,.20),0 10px 26px rgba(0,0,0,.5)}
-.pole-sticker img{width:66%;opacity:.96;filter:contrast(1.02)}
-.pole-sticker::after{content:"";position:absolute;inset:0;border-radius:50%;background:
- radial-gradient(circle at 72% 82%,rgba(20,14,10,.34),transparent 34%),
- linear-gradient(100deg,transparent 58%,rgba(255,255,255,.20) 72%,transparent 84%),
- repeating-linear-gradient(174deg,transparent 0 46px,rgba(0,0,0,.10) 46px 47px)}
-.pole-tag{position:absolute;left:50%;top:63%;width:88%;transform:translateX(-50%) rotate(3deg);background:rgba(244,238,230,.94);
- border-radius:10px;padding:5% 6%;box-shadow:inset -26px 0 34px rgba(11,9,9,.30),inset 16px 0 24px rgba(255,255,255,.5),0 8px 20px rgba(0,0,0,.45)}
-.pole-tag img{width:100%}
-.pole-ground{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.88)),repeating-linear-gradient(90deg,rgba(255,190,140,.06) 0 2px,transparent 2px 92px)}
-.pole-cap{position:relative;z-index:3;padding:0 0 9svh;font-size:clamp(18px,2.4vw,24px);font-weight:600;color:#e8e2d6}
+/* rua — foto com parallax */
+.street{position:relative;overflow:hidden;background:var(--noite);padding:15svh 6vw 12svh;text-align:center}
+.street h2{position:relative;z-index:2}
+.street .label{justify-content:center}
+.pole-photo{position:relative;z-index:1;margin:7svh auto 0;width:min(560px,92vw);aspect-ratio:1040/1300;border-radius:18px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.pole-photo img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.pole-cap{position:relative;z-index:2;margin:6svh auto 0;max-width:560px;font-size:clamp(18px,2.4vw,24px);line-height:1.5;font-weight:600;color:#e8e2d6}
 /* fechamento */
 .closing{background:var(--laranja);color:var(--noite);padding:18svh 6vw 10svh;text-align:center}
 .closing-symbol{width:110px;margin:0 auto 44px}
@@ -284,17 +267,20 @@ img[data-b64$='flanela.jpg.b64'],img[data-b64$='etiquetas.jpg.b64'],img[data-b64
 </div>
 </div></section>
 
-<section class="pole-scene">
-<p class="label reveal" style="justify-content:center">Na rua</p>
-<h2 class="reveal">E ela <em>fica.</em></h2>
-<div class="pole-stage" aria-hidden="true">
-<div class="pole-world"><div class="pole">
-<div class="pole-sticker"><img src="assets/jangotia-simbolo-noite.svg" alt=""></div>
-<div class="pole-tag"><img src="assets/jangotia-logo-noite-laranja.svg" alt=""></div>
-</div></div>
-<div class="pole-ground"></div>
+<section class="scene dark" id="lambe"><div class="inner">
+<p class="label reveal">Lambe-lambe</p>
+<h2 class="reveal">Na parede<br>da <em>rua.</em></h2>
+<p class="lead reveal">Cartaz colado entre os outros, com a cola escorrendo e a borda rasgando. Mesmo assim, é o laranja que o olho encontra primeiro.</p>
+<div class="stack">
+<figure class="reveal"><img data-b64="assets/lambe.jpg.b64" alt="Cartaz lambe-lambe da Jangotia colado em parede de rua à noite"><figcaption>O lambe-lambe</figcaption></figure>
 </div>
-<p class="pole-cap reveal">Praia, festa e rua — agora também no poste da esquina.</p>
+</div></section>
+
+<section class="street" id="poste">
+<p class="label reveal">Cidade</p>
+<h2 class="reveal">Quem passa,<br><em>vê.</em></h2>
+<figure class="pole-photo reveal"><img id="poleImg" data-b64="assets/poste.jpg.b64" alt="Adesivos da Jangotia colados em poste à noite"></figure>
+<p class="pole-cap reveal">Um adesivo no poste. É pouco — e é exatamente o tamanho que a rua lê.</p>
 </section>
 <section class="closing">
 <img class="closing-symbol reveal" src="assets/jangotia-simbolo-noite.svg" alt="">
@@ -306,12 +292,15 @@ img[data-b64$='flanela.jpg.b64'],img[data-b64$='etiquetas.jpg.b64'],img[data-b64
 </main>
 
 <script>
-const bar=document.getElementById('bar'),big=document.getElementById('bigSymbol');
+const bar=document.getElementById('bar'),big=document.getElementById('bigSymbol'),pole=document.getElementById('poleImg');
 function onScroll(){
  const h=document.documentElement,max=h.scrollHeight-innerHeight;
  bar.style.width=(max>0?scrollY/max*100:0)+'%';
  if(big){const r=big.getBoundingClientRect(),c=(innerHeight/2-r.top-r.height/2)/innerHeight;
   const s=1+Math.max(-.18,Math.min(.18,c*.3));big.style.transform='scale('+s+') rotate('+(c*7)+'deg)'}
+ if(pole){const r=pole.parentElement.getBoundingClientRect();
+  const p=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));
+  pole.style.transform='translateY('+(-p*13)+'%) scale(1.02)'}
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
