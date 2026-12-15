@@ -76,17 +76,31 @@ h2 em{font-style:italic;color:var(--laranja)}
 .type-words{margin-top:7svh;display:flex;flex-wrap:wrap;gap:14px 34px;font-size:clamp(20px,3vw,32px);font-weight:900;font-stretch:118%;text-transform:uppercase}
 .type-words span:nth-child(2){color:var(--laranja-texto)}
 .type-words span:nth-child(4){-webkit-text-stroke:1.5px var(--noite);color:transparent}
-/* linguagem */
-.marquee{overflow:hidden;margin:9svh -6vw 0;white-space:nowrap}
-.marquee-track{display:inline-flex;gap:54px;padding-right:54px;animation:slide 26s linear infinite}
-.marquee img{width:84px;height:84px}
-@keyframes slide{to{transform:translateX(-50%)}}
-.tiles{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:18px}
-.tile{border-radius:18px;min-height:340px;display:grid;place-items:center;overflow:hidden;position:relative}
-.tile.orange{background:var(--laranja)}
-.tile.orange img{width:46%}
-.tile.crop{background:#171212;border:1px solid rgba(244,238,230,.3)}
-.tile.crop img{width:190%;max-width:none;transform:translateX(16%)}
+/* linguagem — órbita 3D */
+.orbit-wrap{margin:9svh auto 0;width:min(640px,88vw);aspect-ratio:1;position:relative;perspective:1100px}
+.orbit-glow{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle,rgba(255,90,31,.34),rgba(255,90,31,0) 68%);filter:blur(6px)}
+.orbit-ring{position:absolute;inset:0;transform-style:preserve-3d;animation:orbitSpin 26s linear infinite}
+.orbit-ring::before{content:"";position:absolute;inset:7%;border-radius:50%;border:1.5px dashed rgba(244,238,230,.34)}
+.orbit-ring::after{content:"";position:absolute;inset:20.5%;border-radius:50%;border:1px solid rgba(255,90,31,.4)}
+.orbit-item{position:absolute;left:50%;top:50%;width:11.5%;aspect-ratio:1;margin:-5.75% 0 0 -5.75%;
+ transform:rotate(calc(var(--i)*30deg)) translateY(calc(min(640px,88vw)*-.43)) rotate(calc(var(--i)*-30deg))}
+.orbit-item img{width:100%;height:100%;animation:orbitCounter 26s linear infinite}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes orbitCounter{to{transform:rotate(-360deg)}}
+.coin-scene{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d}
+.coin{width:52%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff8a52,var(--laranja) 46%,#d63f0c 100%);
+ display:grid;place-items:center;box-shadow:0 34px 70px rgba(0,0,0,.55),inset 0 -18px 34px rgba(11,9,9,.28),inset 0 14px 26px rgba(255,255,255,.22);
+ animation:coinTurn 7s ease-in-out infinite alternate;transform-style:preserve-3d;will-change:transform}
+.coin img{width:64%}
+@keyframes coinTurn{from{transform:rotateY(-30deg) rotateX(7deg)}to{transform:rotateY(30deg) rotateX(-5deg)}}
+.orbit-shadow{position:absolute;left:24%;right:24%;bottom:2%;height:5%;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(16px)}
+.orbit-cap{text-align:center;margin-top:5svh;font-size:clamp(17px,2.2vw,21px);font-weight:600;color:#e8e2d6}
+/* tamanhos mínimos */
+.sizes{display:flex;align-items:flex-end;gap:clamp(22px,6vw,64px);margin-top:44px;padding:30px 34px;background:var(--noite);border-radius:18px}
+.sizes figure{text-align:center;color:var(--creme)}
+.sizes img{margin:0 auto}
+.sizes figcaption{margin-top:12px;font-size:12px;font-weight:800;letter-spacing:.22em}
+.sizes p{margin-left:auto;max-width:300px;font-size:16px;line-height:1.55;font-weight:600;color:#e8e2d6}
 /* fotos */
 .stack{display:grid;gap:18px;margin-top:8svh}
 .stack figure{border-radius:18px;overflow:hidden;background:#e7e0d2}
@@ -95,11 +109,37 @@ h2 em{font-style:italic;color:var(--laranja)}
 img[data-b64$='case.jpg.b64']{aspect-ratio:1600/2057}
 img[data-b64$='mailer.jpg.b64']{aspect-ratio:1600/2000}
 img[data-b64$='sacola.jpg.b64']{aspect-ratio:1296/1616}
-img[data-b64$='flanela.jpg.b64'],img[data-b64$='etiquetas.jpg.b64']{aspect-ratio:3/2}
+img[data-b64$='flanela.jpg.b64'],img[data-b64$='etiquetas.jpg.b64'],img[data-b64$='adesivos.jpg.b64']{aspect-ratio:3/2}
 .stack figcaption{padding:20px 24px;font-size:17px;font-weight:700;line-height:1.45}
 .cream .stack figcaption{color:var(--noite)}
 .dark .stack figcaption{color:var(--creme)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+/* poste — fechamento 3D */
+.pole-scene{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 46% at 78% 12%,rgba(255,138,60,.34),transparent 62%),linear-gradient(180deg,#14100e 0%,#0B0909 58%,#070605 100%);padding:15svh 6vw 0;text-align:center}
+.pole-scene h2{position:relative;z-index:3}
+.pole-stage{position:relative;height:min(72svh,680px);margin-top:6svh;perspective:1200px}
+.pole-world{position:absolute;inset:0;transform-style:preserve-3d;animation:poleOrbit 14s ease-in-out infinite alternate}
+@keyframes poleOrbit{from{transform:rotateY(-24deg)}to{transform:rotateY(24deg)}}
+.pole{position:absolute;left:50%;top:-6%;width:min(210px,52vw);height:112%;transform:translateX(-50%);
+ background:linear-gradient(90deg,#0d0b0a 0%,#241e1a 12%,#574c41 34%,#97836e 48%,#6b5c4d 62%,#2e2721 84%,#0d0b0a 100%);border-radius:46% / 2.2%;
+ box-shadow:inset -26px 0 44px rgba(0,0,0,.65),inset 18px 0 34px rgba(255,190,140,.14)}
+.pole::before{content:"";position:absolute;inset:0;background:
+ repeating-linear-gradient(90deg,transparent 0 17px,rgba(0,0,0,.10) 17px 18px),
+ repeating-linear-gradient(183deg,transparent 0 210px,rgba(0,0,0,.22) 210px 212px);mix-blend-mode:multiply}
+.pole-sticker{position:absolute;left:50%;top:30%;width:78%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%) rotate(-6deg);
+ background:radial-gradient(circle at 34% 28%,#ff8a52,var(--laranja) 48%,#cf3d0b 100%);display:grid;place-items:center;
+ box-shadow:inset -34px 0 44px rgba(11,9,9,.42),inset 22px 0 34px rgba(255,255,255,.20),0 10px 26px rgba(0,0,0,.5)}
+.pole-sticker img{width:66%;opacity:.96;filter:contrast(1.02)}
+.pole-sticker::after{content:"";position:absolute;inset:0;border-radius:50%;background:
+ radial-gradient(circle at 72% 82%,rgba(20,14,10,.34),transparent 34%),
+ linear-gradient(100deg,transparent 58%,rgba(255,255,255,.20) 72%,transparent 84%),
+ repeating-linear-gradient(174deg,transparent 0 46px,rgba(0,0,0,.10) 46px 47px)}
+.pole-tag{position:absolute;left:50%;top:63%;width:88%;transform:translateX(-50%) rotate(3deg);background:rgba(244,238,230,.94);
+ border-radius:10px;padding:5% 6%;box-shadow:inset -26px 0 34px rgba(11,9,9,.30),inset 16px 0 24px rgba(255,255,255,.5),0 8px 20px rgba(0,0,0,.45)}
+.pole-tag img{width:100%}
+.pole-ground{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.88)),repeating-linear-gradient(90deg,rgba(255,190,140,.06) 0 2px,transparent 2px 92px)}
+.pole-cap{position:relative;z-index:3;padding:0 0 9svh;font-size:clamp(18px,2.4vw,24px);font-weight:600;color:#e8e2d6}
 /* fechamento */
 .closing{background:var(--laranja);color:var(--noite);padding:18svh 6vw 10svh;text-align:center}
 .closing-symbol{width:110px;margin:0 auto 44px}
@@ -112,8 +152,8 @@ img[data-b64$='flanela.jpg.b64'],img[data-b64$='etiquetas.jpg.b64']{aspect-ratio
  .versions{grid-template-columns:1fr}
  .colors{flex-direction:column;align-items:stretch}
  .color{min-height:190px!important}
- .tiles{grid-template-columns:1fr}
- .tile{min-height:260px}
+ .sizes{flex-wrap:wrap}
+ .sizes p{margin-left:0}
  .duo{grid-template-columns:1fr}
  .scroll-hint{display:none}
  .hero-copy{bottom:9svh}
@@ -160,6 +200,13 @@ img[data-b64$='flanela.jpg.b64'],img[data-b64$='etiquetas.jpg.b64']{aspect-ratio
 <figure class="v cream-v reveal"><img src="assets/jangotia-logo-uma-cor-noite.svg" alt="Logo em uma cor"><figcaption>Uma cor</figcaption></figure>
 </div>
 <p class="note reveal">O respiro em volta do logo é a altura do O. Abaixo de 24&nbsp;px, entra só o símbolo.</p>
+<div class="sizes reveal">
+<figure><img src="assets/jangotia-simbolo-laranja.svg" width="64" height="64" alt="Símbolo em 64 pixels"><figcaption>64 PX</figcaption></figure>
+<figure><img src="assets/jangotia-simbolo-laranja.svg" width="40" height="40" alt="Símbolo em 40 pixels"><figcaption>40 PX</figcaption></figure>
+<figure><img src="assets/jangotia-simbolo-laranja.svg" width="24" height="24" alt="Símbolo em 24 pixels"><figcaption>24 PX</figcaption></figure>
+<figure><img src="assets/jangotia-simbolo-laranja.svg" width="16" height="16" alt="Símbolo em 16 pixels"><figcaption>16 PX</figcaption></figure>
+<p>Do avatar ao favicon: o símbolo continua legível no menor tamanho da tela.</p>
+</div>
 </div></section>
 
 <section class="scene dark"><div class="inner">
@@ -184,11 +231,26 @@ img[data-b64$='flanela.jpg.b64'],img[data-b64$='etiquetas.jpg.b64']{aspect-ratio
 <p class="label reveal">Linguagem</p>
 <h2 class="reveal">A marca aparece<br><em>antes do nome.</em></h2>
 <p class="lead reveal">Símbolo grande, fundo escuro, luz quente. É assim que a Jangotia se apresenta em qualquer tela, caixa ou sacola.</p>
-<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
-<div class="tiles">
-<div class="tile orange reveal"><img src="assets/jangotia-simbolo-noite.svg" alt=""></div>
-<div class="tile crop reveal"><img src="assets/jangotia-logo-creme-laranja.svg" alt=""></div>
+<div class="orbit-wrap reveal" aria-hidden="true">
+<div class="orbit-glow"></div>
+<div class="orbit-ring">
+<span class="orbit-item" style="--i:0"><img src="assets/jangotia-simbolo-laranja.svg" alt=""></span>
+<span class="orbit-item" style="--i:1"><img src="assets/jangotia-simbolo-laranja.svg" alt=""></span>
+<span class="orbit-item" style="--i:2"><img src="assets/jangotia-simbolo-laranja.svg" alt=""></span>
+<span class="orbit-item" style="--i:3"><img src="assets/jangotia-simbolo-laranja.svg" alt=""></span>
+<span class="orbit-item" style="--i:4"><img src="assets/jangotia-simbolo-laranja.svg" alt=""></span>
+<span class="orbit-item" style="--i:5"><img src="assets/jangotia-simbolo-laranja.svg" alt=""></span>
+<span class="orbit-item" style="--i:6"><img src="assets/jangotia-simbolo-laranja.svg" alt=""></span>
+<span class="orbit-item" style="--i:7"><img src="assets/jangotia-simbolo-laranja.svg" alt=""></span>
+<span class="orbit-item" style="--i:8"><img src="assets/jangotia-simbolo-laranja.svg" alt=""></span>
+<span class="orbit-item" style="--i:9"><img src="assets/jangotia-simbolo-laranja.svg" alt=""></span>
+<span class="orbit-item" style="--i:10"><img src="assets/jangotia-simbolo-laranja.svg" alt=""></span>
+<span class="orbit-item" style="--i:11"><img src="assets/jangotia-simbolo-laranja.svg" alt=""></span>
 </div>
+<div class="coin-scene"><div class="coin"><img src="assets/jangotia-simbolo-noite.svg" alt=""></div></div>
+<div class="orbit-shadow"></div>
+</div>
+<p class="orbit-cap reveal">Girando, de longe ou de perto: é sempre o mesmo O.</p>
 </div></section>
 
 <section class="scene cream"><div class="inner">
@@ -212,6 +274,28 @@ img[data-b64$='flanela.jpg.b64'],img[data-b64$='etiquetas.jpg.b64']{aspect-ratio
 </div>
 </div></section>
 
+
+<section class="scene cream"><div class="inner">
+<p class="label reveal">Adesivos</p>
+<h2 class="reveal">Colou,<br><em>ficou.</em></h2>
+<p class="lead reveal">Redondo, retangular e recortado, nas três cores da marca. Vai dentro do pacote — e depois vai pro capacete, pro notebook, pra rua.</p>
+<div class="stack">
+<figure class="reveal"><img data-b64="assets/adesivos.jpg.b64" alt="Adesivos da Jangotia sobrepostos em leque"><figcaption>Os adesivos</figcaption></figure>
+</div>
+</div></section>
+
+<section class="pole-scene">
+<p class="label reveal" style="justify-content:center">Na rua</p>
+<h2 class="reveal">E ela <em>fica.</em></h2>
+<div class="pole-stage" aria-hidden="true">
+<div class="pole-world"><div class="pole">
+<div class="pole-sticker"><img src="assets/jangotia-simbolo-noite.svg" alt=""></div>
+<div class="pole-tag"><img src="assets/jangotia-logo-noite-laranja.svg" alt=""></div>
+</div></div>
+<div class="pole-ground"></div>
+</div>
+<p class="pole-cap reveal">Praia, festa e rua — agora também no poste da esquina.</p>
+</section>
 <section class="closing">
 <img class="closing-symbol reveal" src="assets/jangotia-simbolo-noite.svg" alt="">
 <img class="closing-logo reveal" src="assets/jangotia-logo-sobre-laranja.svg" alt="JANGOTIA">
@@ -232,8 +316,6 @@ function onScroll(){
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const track=document.getElementById('marqueeTrack');
-for(let i=0;i<16;i++){const im=document.createElement('img');im.src='assets/jangotia-simbolo-laranja.svg';im.alt='';track.appendChild(im)}
 async function loadFont(file,style){try{const t=await(await fetch(file)).text();
  const url=URL.createObjectURL(b64ToBlob(t.trim(),'font/ttf'));
  const f=new FontFace('Archivo','url('+url+')',{style,weight:'100 900',stretch:'62% 125%'});
@@ -247,7 +329,7 @@ document.querySelectorAll('img[data-b64]').forEach(el=>ioImg.observe(el));
 (async()=>{loadFont('assets/Archivo-var.ttf.b64','normal');loadFont('assets/Archivo-Italic-var.ttf.b64','italic');const v=document.getElementById('heroVideo');
  try{const poster=await(await fetch('assets/poster.jpg.b64')).text();
   v.poster=URL.createObjectURL(b64ToBlob(poster.trim(),'image/jpeg'))}catch(e){}
- try{const parts=await Promise.all([0,1,2,3].map(async i=>(await(await fetch('assets/video.mp4.b64.'+i)).text()).trim()));
+ try{const parts=await Promise.all([0,1,2,3,4,5].map(async i=>(await(await fetch('assets/video-hd.mp4.b64.'+String(i).padStart(2,'0'))).text()).trim()));
   v.src=URL.createObjectURL(b64ToBlob(parts.join(''),'video/mp4'));v.play().catch(()=>{})}catch(e){}
 })();
 </script>
